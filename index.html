@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why We Invented Clowns — an explainer</title>
+<meta name="description" content="Almost every human culture invented a clown. This explainer maps why: the licensed pressure valve, the near-universal lineage (jester, commedia, circus, sacred clown, trickster, carnival), how clowns actually help, the hospital-clown evidence, and the shadow." />
+<meta property="og:title" content="Why We Invented Clowns" />
+<meta property="og:description" content="The oldest, most serious silly job in the world — a source-verified explainer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#16101A;         /* darkened theater, plum-black */
+    --panel:#1E1622;
+    --panel-2:#241A29;
+    --line:#332536;
+    --line-soft:#241a2a;
+    --ink:#EFE6EC;
+    --ink-mid:#BBA9B8;
+    --ink-dim:#8A7889;
+    --accent:#E4574C;     /* clown carmine — the nose */
+    --accent-bright:#F47A6E;
+    --gilt:#C89A54;       /* circus brass */
+    --accent-soft:#e4574c1f;
+    --maxw:900px;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --serif:"IBM Plex Serif",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  :root[data-theme="light"]{
+    --bg:#F4EFE4; --panel:#EDE5D6; --panel-2:#E7DECC; --line:#DBD0BE; --line-soft:#E3D9C8;
+    --ink:#241C22; --ink-mid:#5A4E56; --ink-dim:#897B85;
+    --accent:#C82D27; --accent-bright:#A81f1a; --gilt:#9C7430; --accent-soft:#c82d271a;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(760px 440px at 88% -8%, rgba(228,87,76,.10), transparent 60%),
+      radial-gradient(680px 460px at -8% 24%, rgba(200,154,84,.06), transparent 55%);
+    background-attachment:fixed;transition:background .3s,color .3s;
+  }
+  .mono{font-family:var(--mono)}
+  a{color:var(--accent-bright);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* top bar */
+  header.bar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:14px;padding:11px 22px}
+  .brand{font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.02em;color:var(--ink);
+    display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .nose{width:11px;height:11px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 3px var(--accent-soft)}
+  .bar nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .bar nav::-webkit-scrollbar{display:none}
+  .bar nav a{font-family:var(--mono);font-size:11.5px;color:var(--ink-dim);padding:6px 9px;border-radius:6px;white-space:nowrap;transition:.15s}
+  .bar nav a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+  .themetog{font-family:var(--mono);font-size:11px;color:var(--ink-dim);background:none;border:1px solid var(--line);
+    border-radius:6px;padding:5px 8px;cursor:pointer;margin-left:6px;flex-shrink:0}
+  .themetog:hover{color:var(--ink);border-color:var(--ink-dim)}
+
+  main{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  section{padding:64px 0;border-bottom:1px solid var(--line-soft)}
+  section:last-of-type{border-bottom:none}
+
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 16px;display:flex;gap:10px;align-items:center}
+  .eyebrow .n{color:var(--ink-dim)}
+  h2{font-family:var(--sans);font-weight:700;font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.14;
+    letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+  p{margin:0 0 18px;color:var(--ink-mid);max-width:68ch;font-family:var(--serif);font-size:1.06rem}
+  p strong{color:var(--ink);font-weight:500}
+  .lead{font-size:1.18rem;color:var(--ink)}
+
+  /* hero */
+  .hero{padding:84px 0 66px;border-bottom:1px solid var(--line-soft)}
+  .hero .kick{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:22px}
+  .hero h1{font-family:var(--sans);font-weight:700;font-size:clamp(2.3rem,6.6vw,4rem);line-height:1.03;
+    letter-spacing:-.022em;margin:0 0 18px;text-wrap:balance}
+  .hero h1 .r{color:var(--accent)}
+  .hero .sub{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--ink-mid);max-width:60ch;margin:0}
+
+  .pull{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:14px 20px;border-radius:0 10px 10px 0;margin:22px 0;font-family:var(--serif);
+    font-size:1.14rem;color:var(--ink);max-width:66ch}
+
+  /* archetype cards */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:26px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;
+    transition:border-color .18s,transform .18s}
+  .card:hover{border-color:#4a3550;transform:translateY(-2px)}
+  :root[data-theme="light"] .card:hover{border-color:#c9bda8}
+  .card summary{list-style:none;cursor:pointer;padding:18px 20px;display:block;outline:none}
+  .card summary::-webkit-details-marker{display:none}
+  .card .era{font-family:var(--mono);font-size:11px;letter-spacing:.09em;color:var(--gilt);text-transform:uppercase;margin-bottom:9px;display:flex;justify-content:space-between;gap:8px}
+  .card h3{font-family:var(--sans);font-weight:600;font-size:1.16rem;margin:0 0 6px;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .card h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+  .card .one{font-family:var(--serif);font-size:.98rem;color:var(--ink-mid);margin:0}
+  .card .more{padding:0 20px 18px;color:var(--ink-mid);font-family:var(--serif);font-size:.99rem;line-height:1.6}
+  .card .more p{font-size:.99rem;margin:0 0 12px;max-width:none}
+  .card .more .cite{font-family:var(--mono);font-size:11px;color:var(--ink-dim)}
+  .card summary .hint{font-family:var(--mono);font-size:10.5px;color:var(--ink-dim);margin-top:11px;display:block}
+  .card[open] summary .hint{color:var(--accent)}
+
+  /* mechanisms */
+  ul.mech{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+  ul.mech li{padding:14px 0;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:baseline}
+  ul.mech li:first-child{border-top:none}
+  @media(max-width:640px){ul.mech li{grid-template-columns:1fr;gap:3px}}
+  ul.mech .m{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:1rem}
+  ul.mech .d{font-family:var(--serif);color:var(--ink-mid);font-size:1rem}
+
+  .stat{display:flex;gap:24px;flex-wrap:wrap;margin:24px 0 6px}
+  .stat .b{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;flex:1;min-width:180px}
+  .stat .big{font-family:var(--mono);font-weight:600;font-size:1.9rem;color:var(--accent);line-height:1}
+  .stat .lab{font-family:var(--serif);font-size:.92rem;color:var(--ink-mid);margin-top:8px}
+
+  .callout{border-left:2px solid var(--gilt);background:color-mix(in srgb,var(--gilt) 8%,transparent);
+    padding:14px 18px;border-radius:0 10px 10px 0;margin:22px 0;font-family:var(--serif);font-size:1rem;color:var(--ink-mid);max-width:66ch}
+
+  .coda{text-align:center;padding:24px 0 8px}
+  .coda .l{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,4vw,2rem);color:var(--ink);text-wrap:balance;max-width:24ch;margin:0 auto}
+  .coda .dot{width:.85rem;height:.85rem;border-radius:50%;background:var(--accent);margin:22px auto 0;box-shadow:0 0 0 .34rem var(--accent-soft)}
+
+  /* sources */
+  .src{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:8px}
+  @media(max-width:680px){.src{grid-template-columns:1fr}}
+  .src a{font-family:var(--sans);font-size:13.5px;color:var(--ink-mid);padding:8px 0;border-top:1px solid var(--line-soft);display:block}
+  .src a:hover{color:var(--accent);text-decoration:none}
+  .src a .k{font-family:var(--mono);font-size:11px;color:var(--ink-dim);margin-right:8px}
+
+  footer{max-width:var(--maxw);margin:0 auto;padding:30px 22px 64px;color:var(--ink-dim);font-family:var(--mono);font-size:12px;line-height:1.7}
+  footer a{color:var(--ink-dim);text-decoration:underline}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:5px}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="nose"></span>WHY&nbsp;WE&nbsp;INVENTED&nbsp;CLOWNS</div>
+  <nav>
+    <a href="#problem">the problem</a>
+    <a href="#lineage">the lineage</a>
+    <a href="#help">how they help</a>
+    <a href="#evidence">the evidence</a>
+    <a href="#shadow">the shadow</a>
+    <a href="#sources">sources</a>
+  </nav>
+  <button class="themetog" id="themetog" aria-label="Toggle light/dark">◐</button>
+</div></header>
+
+<section class="hero">
+  <main style="padding-top:0">
+    <div class="kick">An explainer · the oldest, most serious silly job</div>
+    <h1>Why we invented <span class="r">clowns</span>.</h1>
+    <p class="sub">Every society that ever built a hierarchy also built someone whose job was to make fun of it. Here's the problem they solve — and how they've solved it, on every continent, for as long as we've had kings and fear.</p>
+  </main>
+</section>
+
+<main>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="eyebrow reveal"><span class="n">01</span> the problem</div>
+  <h2 class="reveal">How does a society let off pressure without exploding?</h2>
+  <p class="reveal lead">Almost every human culture that ever organized itself into kings and commoners, sacred and profane, also invented a person whose job was to stand slightly outside all of it and act the fool — again and again, independently, on every continent. When humans keep inventing the same tool, we're usually running into the same problem.</p>
+  <p class="reveal">Put people in a hierarchy — a kingdom, a company, a hospital ward — and you create things that <em>cannot</em> be said or done. You can't tell the king he's making a catastrophic mistake. You can't laugh at the sacred ceremony. You can't admit you're terrified of the surgeon's mask. That unspoken pressure has to go somewhere, or it turns into fear, rigidity, and rot.</p>
+  <div class="pull reveal">The clown is the pressure valve — a <strong>licensed</strong> figure the group agrees to exempt from the rules, so they can tell the truth to power, break the taboo, and make the frightening survivable by laughing at it.</div>
+  <p class="reveal">The genius is the license. Everyone knows the fool is "only joking" — which is exactly what lets the joke land. Comedy is the diplomatic passport that gets dangerous truths across the border.</p>
+</section>
+
+<!-- LINEAGE -->
+<section id="lineage">
+  <div class="eyebrow reveal"><span class="n">02</span> the lineage</div>
+  <h2 class="reveal">A near-universal invention</h2>
+  <p class="reveal">Six forms of the same figure, invented across cultures and centuries. <span style="color:var(--ink-dim)">Tap a card to open it.</span></p>
+  <div class="grid reveal">
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>The licensed fool</span><span>antiquity–Renaissance</span></div>
+        <h3>The Court Jester</h3>
+        <p class="one">The one who can insult the king to his face and survive.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p>The clearest version, and the sharpest portrait is Shakespeare's Fool in <em>King Lear</em> — the conscience of the king, telling the old man the truth about his own folly when no one else dares. But the fine print matters: even the Fool wraps his truths in riddles, and even he is threatened with a whipping when he cuts too close. The license is real, but it has an edge. The fool trades safety for candor.</p>
+        <p class="cite">Source: American Shakespeare Center, "A Licensed Fool"; Shakespearean fool (Wikipedia).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>Italian stock masks</span><span>Renaissance</span></div>
+        <h3>Commedia dell'Arte</h3>
+        <p class="one">The scheming servant-clowns who drove every plot.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p>The <em>zanni</em>: Arlecchino (Harlequin), a poor, acrobatic trickster in his patchwork of diamonds; the miserly, hook-nosed Pantalone, his dignity forever under assault; and moon-struck Pedrolino — who became the melancholy <em>Pierrot</em>, powdered pale with a single painted tear, the clown who accepts blame for wrongs he didn't commit. Already the two poles appear: the clever servant who punctures the master, and the tender sad-sack who takes the fall for all of us.</p>
+        <p class="cite">Source: Commedia dell'arte (Wikipedia; The Met).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>Grimaldi &amp; the big top</span><span>1800s</span></div>
+        <h3>The Circus Clown</h3>
+        <p class="one">Joseph Grimaldi — "Joey" — invents the clown we picture.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p><strong>Joseph Grimaldi</strong> (1778–1837) so dominated the comic stage that the clown role was nicknamed "Joey" — a name clowns still carry. His real innovation wasn't the whiteface; it was giving the clown a <em>character</em> — a personality, an inner life, a catchphrase ("Here we are again!"). A generation later, Tom Belling's clumsy red-nosed <strong>Auguste</strong> paired off against the commanding <strong>whiteface</strong>: a tiny machine for comedy and commentary, in which authority issues orders and the little guy wrecks them — and wins by failing.</p>
+        <p class="cite">Source: Joseph Grimaldi (Wikipedia; London Museum); Circus clown (Wikipedia).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>Holy absurdity</span><span>Indigenous traditions</span></div>
+        <h3>The Sacred Clown</h3>
+        <p class="one">The proof this isn't a Western quirk.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p>Among the Lakota, the <strong>heyoka</strong> does everything backwards — riding a horse facing its tail, shivering in furs in summer, saying yes to mean no. Only someone who has dreamed of the thunder-beings can take the role, and it is holy: by being absurd, the heyoka jolts people out of fear and restores balance. The Pueblo peoples of the Southwest have sacred clown societies too — figures like the striped <strong>Koshare</strong> — who interrupt the most solemn ceremonies with mockery and parody, precisely <em>because</em> the sacred needs someone to keep it humble.</p>
+        <p class="cite">Source: Heyoka (Wikipedia).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>The boundary-crosser</span><span>world mythology</span></div>
+        <h3>The Trickster</h3>
+        <p class="one">Loki, Anansi, Coyote, Hermes — who renew the world by breaking its rules.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p>Behind every jester stands the trickster: the shape-shifter who lives at the crossroads, breaks the rules, and by breaking them renews the world. Anthropologists describe him in almost the same words a psychologist would use for a court jester — a safety valve for social tension, a way for a culture to examine its own taboos at the protective distance of a story.</p>
+        <p class="cite">Source: Trickster gods across cultures (Mythologis).</p>
+      </div>
+    </details>
+
+    <details class="card">
+      <summary>
+        <div class="era"><span>Licensed misrule</span><span>medieval Europe</span></div>
+        <h3>Carnival</h3>
+        <p class="one">The whole thing, institutionalized on a calendar.</p>
+        <span class="hint">▸ open</span>
+      </summary>
+      <div class="more">
+        <p>The medieval <strong>Feast of Fools</strong> let the lowly clergy spend a day burlesquing the sacred rites — a sanctioned inversion where the bottom mocked the top. The critic Mikhail Bakhtin called this the <strong>carnivalesque</strong>: a season of "licensed misrule," a "theater without footlights" where fools are crowned and de-crowned and everything noble is briefly dragged down to earth. Then the season ends and ordinary order resumes — refreshed, precisely because it was allowed to be mocked.</p>
+        <p class="cite">Source: Bakhtin, <em>Rabelais and His World</em> (1965); Culture of popular laughter (Wikipedia).</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="help">
+  <div class="eyebrow reveal"><span class="n">03</span> how the clown actually helps</div>
+  <h2 class="reveal">Strip away the costumes — the mechanisms are consistent</h2>
+  <ul class="mech reveal">
+    <li><span class="m">Truth-telling</span><span class="d">The clown says what the room can't. The joke is a delivery system for the thing everyone knows and no one will name.</span></li>
+    <li><span class="m">Catharsis &amp; release</span><span class="d">Laughter is a pressure valve. The group discharges its tension — and then, the underrated part, society <em>resets</em>. The inversion is temporary by design.</span></li>
+    <li><span class="m">Humanizing fear</span><span class="d">The clown makes the king mortal and the surgeon survivable. Anything you can laugh at, you're no longer entirely at the mercy of.</span></li>
+    <li><span class="m">Permission to fail</span><span class="d">The Auguste falls down so we can laugh at our own smallness. He fails in public, on purpose, and is loved for it — quietly telling everyone that failing is survivable.</span></li>
+    <li><span class="m">Connection &amp; wonder</span><span class="d">The disarming, child-like presence that drops people's defenses and lets them, briefly, be delighted.</span></li>
+  </ul>
+</section>
+
+<!-- EVIDENCE -->
+<section id="evidence">
+  <div class="eyebrow reveal"><span class="n">04</span> the evidence</div>
+  <h2 class="reveal">The clown, at the hospital bedside</h2>
+  <p class="reveal">In <strong>1986</strong>, Michael Christensen — grieving a brother lost to cancer — founded the <strong>Big Apple Circus Clown Care</strong> unit, the first to put trained "clown doctors" into children's hospitals. Around the same era, the physician <strong>Patch Adams</strong> built his Gesundheit! Institute on the conviction that joy is part of medicine, not a distraction from it.</p>
+  <div class="stat reveal">
+    <div class="b"><div class="big mono">15</div><div class="lab">RCTs pooled in the largest meta-analysis — over 2,000 children.</div></div>
+    <div class="b"><div class="big mono">↓ anxiety</div><div class="lab">Medical clowns measurably reduce children's pre-op and procedural anxiety, pain, and crying — and ease the parents' anxiety too.</div></div>
+  </div>
+  <div class="callout reveal">There's an honest limit in the data that's weirdly moving: the clown's effect largely stops the moment the anesthesia mask goes on. Right up to the edge of the scary thing, the clown can hold your hand with a joke. Then medicine takes over. The clown's job is the human part — the fear, not the physiology.</div>
+</section>
+
+<!-- SHADOW -->
+<section id="shadow">
+  <div class="eyebrow reveal"><span class="n">05</span> the shadow</div>
+  <h2 class="reveal">The same power, seen from the other side</h2>
+  <p class="reveal">It would be dishonest to leave out the obvious: a lot of people find clowns <em>unsettling</em>. Coulrophobia is real and common — one 2022 survey across 64 countries found a slim majority reported at least some fear of clowns. The modern "evil clown" crystallized in the 1980s, fed by Stephen King's Pennywise and the real horror of John Wayne Gacy, who performed as "Pogo the Clown."</p>
+  <p class="reveal">But the shadow isn't a betrayal of the clown — it's the same power seen from the other side. The thing that lets a clown heal is a fixed, painted smile that hides the real face; you can't read what's underneath. In a hospital room that unreadability is disarming and magical. In a dark story it's menacing. A figure powerful enough to make death laughable is, unavoidably, a little uncanny. <strong>The duality isn't a bug. It's the source code.</strong></p>
+</section>
+
+<!-- THROUGHLINE -->
+<section id="throughline">
+  <div class="eyebrow reveal"><span class="n">06</span> the throughline</div>
+  <h2 class="reveal">The oldest, most serious silly job</h2>
+  <p class="reveal">A clown is a person who volunteers to be small, foolish, and vulnerable <em>in public</em> — so that everyone else in the room can exhale. He absorbs the tension. He says the unsayable and calls it a joke. He falls down so the rest of us feel a little less alone in our own falling. He makes the king mortal, the surgeon survivable, the sacred humble, and death, for one held breath, laughable.</p>
+  <p class="reveal">Cultures have needed that person for as long as they've had hierarchies and fear — which is to say, forever. Make a balloon animal for a scared kid, or pull a coin from behind the ear of an adult who forgot they were allowed to be delighted, and you're not doing a trivial thing. You've inherited the license. The dealer of smiles is running one of the oldest, most serious jobs the species ever invented.</p>
+  <div class="coda reveal">
+    <p class="l">Here we are again.</p>
+    <div class="dot" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="eyebrow reveal">sources · every claim links to its origin</div>
+  <h2 class="reveal">Where this came from</h2>
+  <div class="src reveal">
+    <a href="https://en.wikipedia.org/wiki/Joseph_Grimaldi" target="_blank" rel="noopener"><span class="k">01</span>Joseph Grimaldi (Wikipedia)</a>
+    <a href="https://www.londonmuseum.org.uk/collections/london-stories/joseph-grimaldi-king-clowns/" target="_blank" rel="noopener"><span class="k">02</span>Grimaldi, "King of the clowns" (London Museum)</a>
+    <a href="https://en.wikipedia.org/wiki/Commedia_dell%27arte" target="_blank" rel="noopener"><span class="k">03</span>Commedia dell'arte (Wikipedia)</a>
+    <a href="https://www.metmuseum.org/essays/commedia-dellarte" target="_blank" rel="noopener"><span class="k">04</span>Commedia dell'arte (The Met)</a>
+    <a href="https://en.wikipedia.org/wiki/Circus_clown" target="_blank" rel="noopener"><span class="k">05</span>Whiteface / Auguste, Tom Belling (Circus clown)</a>
+    <a href="https://americanshakespearecenter.com/2017/07/a-licensed-fool/" target="_blank" rel="noopener"><span class="k">06</span>"A Licensed Fool" (American Shakespeare Center)</a>
+    <a href="https://en.wikipedia.org/wiki/Heyoka" target="_blank" rel="noopener"><span class="k">07</span>Heyoka, Lakota sacred clown (Wikipedia)</a>
+    <a href="https://mythologis.com/comparative/trickster-gods-across-cultures" target="_blank" rel="noopener"><span class="k">08</span>Trickster gods across cultures (Mythologis)</a>
+    <a href="https://en.wikipedia.org/wiki/Culture_of_popular_laughter" target="_blank" rel="noopener"><span class="k">09</span>Bakhtin's carnivalesque (Culture of popular laughter)</a>
+    <a href="https://en.wikipedia.org/wiki/Clown_Care" target="_blank" rel="noopener"><span class="k">10</span>Big Apple Circus Clown Care, 1986 (Wikipedia)</a>
+    <a href="https://en.wikipedia.org/wiki/Patch_Adams" target="_blank" rel="noopener"><span class="k">11</span>Patch Adams &amp; Gesundheit! Institute (Wikipedia)</a>
+    <a href="https://publications.aap.org/pediatrics/article/116/4/e563/68024/Clown-Doctors-as-a-Treatment-for-Preoperative" target="_blank" rel="noopener"><span class="k">12</span>Vagnoli et al., <em>Pediatrics</em> 2005 (RCT)</a>
+    <a href="https://www.frontiersin.org/journals/pediatrics/articles/10.3389/fped.2024.1324283/full" target="_blank" rel="noopener"><span class="k">13</span>Clown care meta-analysis, 2024 (15 RCTs, 2,252 children)</a>
+    <a href="https://www.britannica.com/story/why-are-people-afraid-of-clowns" target="_blank" rel="noopener"><span class="k">14</span>Coulrophobia &amp; the evil clown (Britannica)</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  A source-verified explainer · framing is ours, every claim links to its origin · built July 2026. Companion to the essay at <a href="https://idvork.in/clowns" target="_blank" rel="noopener">idvork.in/clowns</a> and the dealer-of-smiles page at <a href="https://idvork.in/joy" target="_blank" rel="noopener">idvork.in/joy</a>.
+</footer>
+
+<script>
+(function(){
+  // theme toggle
+  var root=document.documentElement, tog=document.getElementById('themetog');
+  function cur(){return root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}
+  tog.addEventListener('click',function(){
+    var next = cur()==='dark' ? 'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('clowns-theme',next);}catch(e){}
+  });
+  try{var s=localStorage.getItem('clowns-theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
