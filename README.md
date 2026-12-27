@@ -1,7 +1,19 @@
-# Why We Invented Clowns — an explainer
+# Why We Invented Clowns (moved)
 
-A dark, single-page explainer on why almost every human culture invented clowns: the licensed pressure valve, the near-universal lineage (court jester, commedia dell'arte, circus/Grimaldi, sacred clown, trickster, carnival), how clowns actually help, the hospital-clown evidence, and the shadow.
+Since December 2026 this site is a pointer. Its text went into
+[A Short History of Clowning](https://idvorkin-ai-tools.github.io/scandinavia-2026/explainers/history-of-clowning.html), so the clown is explained once.
+`index.html` sends old links on, with their `#section`.
 
-**Live:** https://idvorkin-ai-tools.github.io/clowns-explainer/
+| Old section | New section |
+| --- | --- |
+| `#problem` | `#everywhere` |
+| `#lineage` | `#everywhere` |
+| `#circus` | `#circus-job` |
+| `#help` | `#help` |
+| `#safety` | `#help` |
+| `#evidence` | `#evidence` |
+| `#shadow` | `#scary` |
+| `#throughline` | `#one-liner` |
+| `#sources` | `#sources` |
 
-Framing is ours; every claim links to its source. Companion to the essay at [idvork.in/clowns](https://idvork.in/clowns) and the dealer-of-smiles page at [idvork.in/joy](https://idvork.in/joy). Self-contained `index.html` (IBM Plex, light/dark toggle, tap-to-open archetype cards). Built July 2026.
+The full old page is in this repo's history, at commit `ac3d80b`.
